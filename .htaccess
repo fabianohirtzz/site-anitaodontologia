@@ -26,30 +26,36 @@ ErrorDocument 404 /404.html
   RewriteRule (^|/)config\.local(\.example)?\.php$ - [F,L]
   RewriteRule \.(md|py|sql|mjs)$ - [F,L]
 
-  # Blog antigo (WordPress, fora do ar desde 2026): /blog/ e qualquer endereço
-  # antigo dentro dele que não exista no site novo vão para a lista de artigos.
-  RewriteRule ^blog/?$ /blog.html [R=301,L]
+  # Endereços sem .html (desde 30/11/2026): /sobre serve sobre.html.
+  # 1) Quem pede o endereço com .html (ou index.html) recebe 301 para o limpo.
+  #    THE_REQUEST evita ciclo com a regra interna 3. A 404 e arquivos de
+  #    verificação de buscadores (google*.html) ficam como estão.
+  RewriteCond %{THE_REQUEST} \s/+((?:[^\s?]*/)?)index\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+  RewriteRule ^blog\.html$ /blog/ [R=301,L]
+  RewriteCond %{REQUEST_URI} !^/(404|google[0-9a-f]+)\.html$ [NC]
+  RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+  # 2) Barra no final de uma página (/sobre/) vai para /sobre.
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+  # 3) Interno: /sobre entrega sobre.html.
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([^.]+)$ $1.html [L]
+
+  # Endereços do site antigo (PHP, levantados em 17/11/2026).
+  RewriteRule ^index\.php$ / [R=301,L]
+  RewriteRule ^galeria/consultorio/?$ /sobre [R=301,L]
+  RewriteRule ^galeria(/procedimentos)?/?$ /resultados [R=301,L]
+  RewriteRule ^agende/?$ /contato [R=301,L]
+
+  # Blog antigo (WordPress, fora do ar desde 2026): qualquer endereço antigo
+  # dentro de /blog/ que não exista no site novo vai para a lista de artigos.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^blog/.+ /blog.html [R=301,L]
-</IfModule>
-
-# Endereços do site antigo (PHP, levantados em 17/11/2026) para as páginas novas.
-#   /index.php              -> /
-#   /sobre                  -> /sobre.html
-#   /procedimentos          -> /procedimentos.html
-#   /galeria/consultorio    -> /sobre.html (fotos do consultório)
-#   /galeria/procedimentos  -> /resultados.html
-#   /contato e /agende      -> /contato.html
-<IfModule mod_alias.c>
-  RedirectMatch 301 ^/index\.php$ /
-  RedirectMatch 301 ^/sobre/?$ /sobre.html
-  RedirectMatch 301 ^/procedimentos/?$ /procedimentos.html
-  RedirectMatch 301 ^/galeria/consultorio/?$ /sobre.html
-  RedirectMatch 301 ^/galeria/procedimentos/?$ /resultados.html
-  RedirectMatch 301 ^/galeria/?$ /resultados.html
-  RedirectMatch 301 ^/contato/?$ /contato.html
-  RedirectMatch 301 ^/agende/?$ /contato.html
+  RewriteRule ^blog/.+ /blog/ [R=301,L]
 </IfModule>
 
 <IfModule mod_mime.c>

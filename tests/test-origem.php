@@ -18,6 +18,7 @@ confere('referrer google', 'google_organico', ['referrer_host' => 'www.google.co
 confere('utm instagram', 'instagram', ['utm_source' => 'instagram']);
 confere('referrer instagram', 'instagram', ['referrer_host' => 'l.instagram.com']);
 confere('pagina links', 'instagram', ['pagina' => '/links.html']);
+confere('pagina links sem .html', 'instagram', ['pagina' => '/links']);
 confere('referrer facebook', 'facebook', ['referrer_host' => 'm.facebook.com']);
 confere('referrer doctoralia', 'doctoralia', ['referrer_host' => 'www.doctoralia.com.br']);
 confere('outro site', 'outro_site', ['referrer_host' => 'exemplo.com']);

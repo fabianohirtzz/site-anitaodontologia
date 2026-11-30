@@ -27,6 +27,7 @@ def prefixar(html: str, prefixo: str) -> str:
 
 def paginas():
     yield from sorted(RAIZ.glob("*.html"))
+    yield from [RAIZ / "blog" / "index.html"]
     yield from sorted(RAIZ.glob("blog/*/index.html"))
 
 

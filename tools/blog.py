@@ -1,7 +1,7 @@
 """Gera o blog (modelo do site do Dr. Márcio, em Python e sem dependências).
 
 Fonte:   conteudo/blog/posts.json  (metadados, FAQ)  +  conteudo/blog/<slug>.html  (corpo)
-Saída:   blog.html (grade + schema), blog/<slug>/index.html, sitemap.xml
+Saída:   blog/index.html (grade + schema, servido em /blog/), blog/<slug>/index.html, sitemap.xml
 Depois roda tools/partials.py para aplicar header e footer.
 Uso: python tools/blog.py
 """
@@ -35,7 +35,7 @@ def esc(s):
 def card(p, prefixo, destaque=False):
     meta = f'<p class="post-card__meta"><span class="post-card__cat">{esc(p["categoria"])}</span><time datetime="{p["data"]}">{data_br(p["data"])}</time><span>· {p["leitura"]} min de leitura</span></p>'
     img = f'<div class="post-card__img"><img src="{prefixo}{p["capa"]}" alt="{esc(p["capa_alt"])}" width="1248" height="832" loading="lazy"></div>'
-    url = f'{prefixo}blog/{p["slug"]}/index.html'
+    url = f'{prefixo}blog/{p["slug"]}/'
     if destaque:
         return (f'<a class="post-card post-card--destaque" href="{url}" data-reveal>{img}'
                 f'<div>{meta}<h2><span>{esc(p["titulo"])}</span></h2><p>{esc(p["descricao"])}</p>'
@@ -51,12 +51,12 @@ def schema_post(p):
          "datePublished": p["data"], "dateModified": p.get("atualizado", p["data"]), "inLanguage": "pt-BR",
          "mainEntityOfPage": url, "articleSection": p["categoria"],
          "author": {"@type": "Person", "@id": SITE + "#dra-anita", "name": "Dra. Anita Nogiri Makowiecky",
-                    "jobTitle": "Cirurgiã-dentista, especialista em Dentística Restauradora (UFPR)", "url": SITE + "sobre.html"},
+                    "jobTitle": "Cirurgiã-dentista, especialista em Dentística Restauradora (UFPR)", "url": SITE + "sobre"},
          "publisher": {"@type": "Dentist", "@id": SITE + "#consultorio", "name": "Dra. Anita Nogiri Makowiecky · Odontologia Integrada",
                        "logo": {"@type": "ImageObject", "url": SITE + "favicon.png"}}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE},
-            {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "blog.html"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "blog/"},
             {"@type": "ListItem", "position": 3, "name": p["titulo"], "item": url}]},
     ]
     if p.get("faq"):
@@ -70,7 +70,7 @@ def pagina_post(p, outros):
     corpo = (RAIZ / "conteudo" / "blog" / f'{p["slug"]}.html').read_text(encoding="utf-8").strip()
     faq = "".join(f'<details><summary>{esc(f["q"])}<svg aria-hidden="true"><use href="{P}assets/icons.svg#mais"/></svg></summary><p>{esc(f["a"])}</p></details>' for f in p.get("faq", []))
     proc = p.get("procedimento")
-    link_proc = (f'<a class="link" href="{P}procedimentos.html#{proc}">{esc(NOMES_PROC.get(proc, "Ver procedimento"))}'
+    link_proc = (f'<a class="link" href="{P}procedimentos#{proc}">{esc(NOMES_PROC.get(proc, "Ver procedimento"))}'
                  f'<svg aria-hidden="true"><use href="{P}assets/icons.svg#seta"/></svg></a>') if proc else ""
     relacionados = "".join(card(o, P) for o in outros[:3])
     url = f'{SITE}blog/{p["slug"]}/'
@@ -111,7 +111,7 @@ def pagina_post(p, outros):
 <main id="conteudo">
   <section class="artigo-topo">
     <div class="container">
-      <ol class="migalhas" aria-label="Você está em"><li><a href="{P}index.html">Início</a></li><li><a href="{P}blog.html">Blog</a></li><li><span aria-current="page">{esc(p["categoria"])}</span></li></ol>
+      <ol class="migalhas" aria-label="Você está em"><li><a href="{P}">Início</a></li><li><a href="{P}blog/">Blog</a></li><li><span aria-current="page">{esc(p["categoria"])}</span></li></ol>
       <p class="post-card__meta"><span class="post-card__cat">{esc(p["categoria"])}</span><time datetime="{p["data"]}">{data_br(p["data"])}</time><span>· {p["leitura"]} min de leitura</span></p>
       <h1>{p["titulo_html"]}</h1>
       <p class="lead">{esc(p["descricao"])}</p>
@@ -134,7 +134,7 @@ def pagina_post(p, outros):
       </article>
 
       <aside class="artigo__lado">
-        <a class="autor" href="{P}sobre.html">
+        <a class="autor" href="{P}sobre">
           <img src="{P}assets/img/dra-anita-sorriso.webp" alt="" width="60" height="60" loading="lazy">
           <div><b>Dra. Anita Nogiri</b><span>Especialista em Dentística Restauradora pela UFPR · CRO-SC 10010</span></div>
         </a>
@@ -180,24 +180,25 @@ def main():
         destino.write_text(pagina_post(p, [o for o in posts if o is not p]), encoding="utf-8")
         print("ok blog/" + p["slug"] + "/index.html")
 
-    grade = card(posts[0], "", destaque=True)
+    grade = card(posts[0], "../", destaque=True)
     if len(posts) > 1:
-        grade += '\n<div class="posts">' + "".join(card(p, "") for p in posts[1:]) + "</div>"
-    schema = {"@context": "https://schema.org", "@type": "Blog", "name": "Blog da Dra. Anita Nogiri", "url": SITE + "blog.html", "inLanguage": "pt-BR",
+        grade += '\n<div class="posts">' + "".join(card(p, "../") for p in posts[1:]) + "</div>"
+    schema = {"@context": "https://schema.org", "@type": "Blog", "name": "Blog da Dra. Anita Nogiri", "url": SITE + "blog/", "inLanguage": "pt-BR",
               "publisher": {"@id": SITE + "#consultorio"},
               "blogPost": [{"@type": "BlogPosting", "headline": p["titulo"], "url": f'{SITE}blog/{p["slug"]}/', "datePublished": p["data"], "image": SITE + p["capa"]} for p in posts]}
-    blog = RAIZ / "blog.html"
+    blog = RAIZ / "blog" / "index.html"
     txt = troca(blog.read_text(encoding="utf-8"), "POSTS", grade)
     txt = troca(txt, "SCHEMA", '<script type="application/ld+json">\n' + json.dumps(schema, ensure_ascii=False, indent=1) + "\n</script>")
     blog.write_text(txt, encoding="utf-8")
-    print("ok blog.html:", len(posts), "posts")
+    print("ok blog/index.html:", len(posts), "posts")
 
     # sitemap: páginas da raiz (sem a de links da bio) + posts
     hoje = dt.date.today().isoformat()
     urls = [(SITE, hoje, "1.0")]
-    for nome, prio in [("sobre.html", "0.8"), ("procedimentos.html", "0.9"), ("resultados.html", "0.7"), ("blog.html", "0.7"), ("contato.html", "0.8")]:
-        if (RAIZ / nome).exists():
-            urls.append((SITE + nome, hoje, prio))
+    # endereços sem .html (o .htaccess serve /sobre a partir de sobre.html)
+    for arquivo, caminho, prio in [("sobre.html", "sobre", "0.8"), ("procedimentos.html", "procedimentos", "0.9"), ("resultados.html", "resultados", "0.7"), ("blog/index.html", "blog/", "0.7"), ("contato.html", "contato", "0.8")]:
+        if (RAIZ / arquivo).exists():
+            urls.append((SITE + caminho, hoje, prio))
     urls += [(f'{SITE}blog/{p["slug"]}/', p.get("atualizado", p["data"]), "0.6") for p in posts]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     xml += "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, d, pr in urls)

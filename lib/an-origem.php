@@ -38,6 +38,6 @@ function an_origem(array $d) {
         return 'outro_site';
     }
 
-    if (substr($pagina, -strlen('/links.html')) === '/links.html') return 'instagram';
+    if (preg_match('#/links(\.html)?$#', $pagina)) return 'instagram';
     return 'direto';
 }

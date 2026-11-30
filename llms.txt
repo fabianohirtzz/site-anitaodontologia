@@ -16,24 +16,24 @@ Nas palavras da Dra. Anita: "Estética e reabilitação oral com planejamento, p
 
 ## Tratamentos
 
-- [Facetas de porcelana e de resina](https://anitaodontologia.com.br/procedimentos.html#facetas): correção de cor, forma e pequenos desalinhamentos
-- [Lentes de contato dental](https://anitaodontologia.com.br/procedimentos.html#lentes-de-contato): facetas de cerâmica ultrafinas, com desgaste mínimo
-- [Clareamento dental](https://anitaodontologia.com.br/procedimentos.html#clareamento): de consultório, caseiro com moldeira ou combinado
-- [Restaurações estéticas](https://anitaodontologia.com.br/procedimentos.html#restauracoes-esteticas)
-- [Implantes dentários](https://anitaodontologia.com.br/procedimentos.html#implantes)
-- [Próteses dentárias](https://anitaodontologia.com.br/procedimentos.html#proteses)
-- [Endodontia (tratamento de canal)](https://anitaodontologia.com.br/procedimentos.html#endodontia)
-- [Periodontia (gengiva e gengivoplastia)](https://anitaodontologia.com.br/procedimentos.html#periodontia)
-- [Profilaxia (limpeza)](https://anitaodontologia.com.br/procedimentos.html#profilaxia)
-- [Extrações](https://anitaodontologia.com.br/procedimentos.html#extracoes)
+- [Facetas de porcelana e de resina](https://anitaodontologia.com.br/procedimentos#facetas): correção de cor, forma e pequenos desalinhamentos
+- [Lentes de contato dental](https://anitaodontologia.com.br/procedimentos#lentes-de-contato): facetas de cerâmica ultrafinas, com desgaste mínimo
+- [Clareamento dental](https://anitaodontologia.com.br/procedimentos#clareamento): de consultório, caseiro com moldeira ou combinado
+- [Restaurações estéticas](https://anitaodontologia.com.br/procedimentos#restauracoes-esteticas)
+- [Implantes dentários](https://anitaodontologia.com.br/procedimentos#implantes)
+- [Próteses dentárias](https://anitaodontologia.com.br/procedimentos#proteses)
+- [Endodontia (tratamento de canal)](https://anitaodontologia.com.br/procedimentos#endodontia)
+- [Periodontia (gengiva e gengivoplastia)](https://anitaodontologia.com.br/procedimentos#periodontia)
+- [Profilaxia (limpeza)](https://anitaodontologia.com.br/procedimentos#profilaxia)
+- [Extrações](https://anitaodontologia.com.br/procedimentos#extracoes)
 
 ## Páginas
 
 - [Início](https://anitaodontologia.com.br/)
-- [Sobre a Dra. Anita Nogiri](https://anitaodontologia.com.br/sobre.html): formação, trajetória e odontologia integrada
-- [Procedimentos](https://anitaodontologia.com.br/procedimentos.html)
-- [Resultados](https://anitaodontologia.com.br/resultados.html): 9 casos reais (facetas, clareamento, restaurações, fechamento de diastema e coroas de cerâmica), publicados com autorização
-- [Contato e como chegar](https://anitaodontologia.com.br/contato.html)
+- [Sobre a Dra. Anita Nogiri](https://anitaodontologia.com.br/sobre): formação, trajetória e odontologia integrada
+- [Procedimentos](https://anitaodontologia.com.br/procedimentos)
+- [Resultados](https://anitaodontologia.com.br/resultados): 9 casos reais (facetas, clareamento, restaurações, fechamento de diastema e coroas de cerâmica), publicados com autorização
+- [Contato e como chegar](https://anitaodontologia.com.br/contato)
 
 ## Blog
 
