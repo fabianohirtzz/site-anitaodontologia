@@ -1,8 +1,9 @@
 name: Publicar na HostGator
 
-# Só disparo manual até o dia da virada. O gatilho de push em main entra
-# depois que o site novo estiver no ar (docs/virada-hostgator.md).
+# Site no ar na HostGator desde 30/11/2026: todo push em main publica.
 on:
+  push:
+    branches: [main]
   workflow_dispatch: {}
 
 permissions:
