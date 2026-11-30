@@ -1,5 +1,13 @@
 # Site da Dra. Anita Nogiri na HostGator (Apache).
 
+# php -- BEGIN cPanel-generated handler, do not edit
+# Defina o pacote “ea-php82” como a linguagem padrão de programação “PHP”.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php82___lsphp .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
+
+
 Options -Indexes
 DirectoryIndex index.html index.php
 ErrorDocument 404 /404.html
@@ -17,6 +25,13 @@ ErrorDocument 404 /404.html
   RewriteRule ^\.ftp-deploy - [F,L]
   RewriteRule (^|/)config\.local(\.example)?\.php$ - [F,L]
   RewriteRule \.(md|py|sql|mjs)$ - [F,L]
+
+  # Blog antigo (WordPress, fora do ar desde 2026): /blog/ e qualquer endereço
+  # antigo dentro dele que não exista no site novo vão para a lista de artigos.
+  RewriteRule ^blog/?$ /blog.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/.+ /blog.html [R=301,L]
 </IfModule>
 
 # Endereços do site antigo (PHP, levantados em 17/11/2026) para as páginas novas.
