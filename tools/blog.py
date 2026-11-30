@@ -80,12 +80,15 @@ def pagina_post(p, outros):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>{esc(p["titulo"])} | Dra. Anita Nogiri</title>
+<title>{esc(p["titulo"]) if len(p["titulo"]) > 45 else esc(p["titulo"]) + " | Dra. Anita Nogiri"}</title>
 <meta name="description" content="{esc(p["descricao"])}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="{esc(p["titulo"])}">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="Dra. Anita Nogiri · Odontologia Integrada">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="{esc(p["descricao"])}">
 <meta property="og:image" content="{SITE}{p["capa"]}">
 <meta property="article:published_time" content="{p["data"]}">
