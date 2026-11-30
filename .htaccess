@@ -50,6 +50,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^galeria/consultorio/?$ /sobre [R=301,L]
   RewriteRule ^galeria(/procedimentos)?/?$ /resultados [R=301,L]
   RewriteRule ^agende/?$ /contato [R=301,L]
+  # Variações da página de links da bio do Instagram.
+  RewriteRule ^(link|bio|linktree)/?$ /links [R=301,NC,L]
 
   # Blog antigo (WordPress, fora do ar desde 2026): qualquer endereço antigo
   # dentro de /blog/ que não exista no site novo vai para a lista de artigos.
