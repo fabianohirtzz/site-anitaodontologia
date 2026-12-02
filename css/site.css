@@ -684,9 +684,25 @@ a.contato:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:v
 @media (min-width:640px){.digital__lista{grid-template-columns:1fr 1fr;column-gap:1.6rem}}
 .digital__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin-top:2rem}
 .digital__nota{color:var(--texto-3);font-size:.9rem}
-.digital__midia{position:relative;display:grid;place-items:center;margin:0}
-.digital__dente{position:absolute;inset:4% auto auto 50%;width:52%;height:auto;transform:translateX(-50%);opacity:.55;pointer-events:none}
-.digital__foto{position:relative;width:100%;height:auto}
-.digital__midia figcaption{position:relative;margin-top:.4rem;font-size:.8rem;color:var(--texto-3);letter-spacing:.02em}
-.digital__foto{mix-blend-mode:multiply}
-@media (max-width:959px){.digital__midia{order:-1;max-width:460px;justify-self:center;width:100%}}
+.digital__midia{position:relative;isolation:isolate;display:grid;place-items:center;margin:0}
+/* O traço do dente fica atrás do scanner (foto com fundo transparente). */
+.digital__dente{position:absolute;z-index:0;inset:0 auto auto 50%;width:56%;height:auto;transform:translateX(-50%);opacity:.6;pointer-events:none}
+.digital__foto{position:relative;z-index:1;width:100%;height:auto;filter:drop-shadow(0 18px 22px rgba(0,86,93,.12)) drop-shadow(0 2px 3px rgba(0,86,93,.10))}
+.digital__midia figcaption{position:relative;z-index:1;margin-top:.4rem;font-size:.8rem;color:var(--texto-3);letter-spacing:.02em}
+@media (max-width:959px){.digital__midia{order:-1;max-width:420px;justify-self:center;width:100%}}
+/* Desktop: a seção ocupa exatamente uma tela, com tudo à vista. */
+@media (min-width:960px) and (min-height:600px){
+  .digital-secao{min-height:100vh;min-height:100svh;display:grid;align-content:center;padding-block:calc(var(--nav-h,72px) + 1.1rem) 1rem}
+  .digital{grid-template-columns:1.15fr .85fr;padding:clamp(1.6rem,4.2vh,3rem) clamp(2rem,4vw,3.5rem)}
+  .digital .titulo{font-size:clamp(2rem,1rem + 3.4vh,3.2rem)}
+  .digital__texto .lead{font-size:clamp(.98rem,.75rem + .9vh,1.1rem);line-height:1.55;margin-top:clamp(.6rem,1.6vh,1.1rem)}
+  .digital__texto .resposta{margin-top:clamp(.9rem,2.2vh,1.5rem);padding:clamp(.8rem,1.9vh,1.3rem) 1.5rem clamp(.8rem,1.9vh,1.3rem) 1.8rem;font-size:clamp(.9rem,.7rem + .7vh,1rem);line-height:1.55}
+  .digital__sub{margin-top:clamp(1rem,2.4vh,1.6rem);font-size:clamp(1.1rem,.8rem + 1vh,1.3rem)}
+  .digital__lista{margin-top:.7rem;gap:clamp(.35rem,.9vh,.6rem);font-size:clamp(.9rem,.72rem + .6vh,.97rem);line-height:1.45}
+  .digital__acoes{margin-top:clamp(1rem,2.6vh,1.8rem)}
+  .digital__foto{width:auto;max-width:100%;max-height:calc(100svh - 300px)}
+}
+/* Telas baixas (notebook 720 a 820px): mais largura para o texto, menos linhas. */
+@media (min-width:960px) and (min-height:600px) and (max-height:820px){
+  .digital{grid-template-columns:1.35fr .65fr;gap:clamp(1.5rem,3vw,2.5rem)}
+}
